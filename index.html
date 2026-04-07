@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Andromeda ❤️</title>
+
+<!-- GOOGLE FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+    background: black;
+  }
+
+  canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 2;
+    padding: 40px 20px;
+  }
+
+  h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 3em;
+    text-shadow: 0 0 10px rgba(255,255,255,0.8),
+                 0 0 20px rgba(255,120,180,0.6);
+  }
+
+  p {
+    font-size: 1.2em;
+    max-width: 700px;
+    margin: 20px auto;
+    line-height: 1.6;
+  }
+
+  .highlight {
+    font-size: 1.4em;
+    margin-top: 30px;
+  }
+
+  button {
+    margin-top: 30px;
+    padding: 15px 25px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    background: white;
+    color: #ff4d6d;
+    font-weight: bold;
+  }
+
+  #hiddenMessage {
+    display: none;
+    margin-top: 25px;
+    font-size: 1.3em;
+  }
+
+  #countdown {
+    font-size: 1.5em;
+    margin-top: 10px;
+    opacity: 0.9;
+  }
+
+  .heart {
+    position: absolute;
+    bottom: -50px;
+    animation: floatUp linear infinite;
+  }
+
+  @keyframes floatUp {
+    from { transform: translateY(0); }
+    to { transform: translateY(-110vh); opacity: 0; }
+  }
+</style>
+</head>
+
+<body>
+
+<canvas id="galaxy"></canvas>
+
+<div class="container">
+
+  <h1 id="title"></h1>
+  <div id="countdown"></div>
+
+  <p id="line1"></p>
+  <p id="line2"></p>
+  <p id="line3"></p>
+  <p id="line4"></p>
+  <p id="line5"></p>
+  <p id="line6"></p>
+  <p id="line7" class="highlight"></p>
+
+  <button onclick="startExperience()">Click this 🎁</button>
+
+  <p id="hiddenMessage"></p>
+
+</div>
+
+<script>
+function typeWriter(text, elementId, delay) {
+  let i = 0;
+  const speed = 30;
+  function typing() {
+    if (i < text.length) {
+      document.getElementById(elementId).innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typing, speed);
+    }
+  }
+  setTimeout(typing, delay);
+}
+
+function startExperience() {
+  typeWriter("Happy 20th Birthday, Cutiemeda ❤️", "title", 0);
+
+  typeWriter("We met last year... and somehow, everything just clicked. And then came January 24 - the day you became mine, and I became yours.", "line1", 1500);
+
+  typeWriter("Since then, not a single day has gone by without us talking for hours. Laughing, sharing, just being there for each other.", "line2", 5000);
+
+  typeWriter("Spending time with you isn't just something I like anymore - it's something I need. I honestly don't even know what life would feel like without you in it.", "line3", 9000);
+
+  typeWriter("You're quiet, cute, and somehow have the weirdest sense of humor... and that is exactly what makes you my Babymeda.", "line4", 14000);
+
+  typeWriter("You feel things deeply, you care in a way most people don't, and your empathy is something I admire more than I can explain.", "line5", 18000);
+
+  typeWriter("And I have to say this - you are the most adorable when you are sleepy. My little Eepymeda ❤️", "line6", 22000);
+
+  typeWriter("I'm proud to be your man. And I'm grateful for you every single day.", "line7", 26000);
+
+  typeWriter("I love you, Andromeda. Happy Birthday ❤️", "hiddenMessage", 30000);
+
+  document.getElementById("hiddenMessage").style.display = "block";
+}
+
+/* COUNTDOWN */
+const countdown = document.getElementById("countdown");
+const targetDate = new Date("April 8, 2026 00:00:00").getTime();
+
+setInterval(() => {
+  const now = new Date().getTime();
+  const diff = targetDate - now;
+
+  if (diff <= 0) {
+    countdown.innerHTML = "It's your day ❤️";
+    return;
+  }
+
+  const hours = Math.floor(diff / (1000 * 60 * 60));
+  const minutes = Math.floor((diff / (1000 * 60)) % 60);
+  const seconds = Math.floor((diff / 1000) % 60);
+
+  countdown.innerHTML = hours + "h " + minutes + "m " + seconds + "s until your birthday ❤️";
+}, 1000);
+
+/* GALAXY */
+const canvas = document.getElementById("galaxy");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let stars = [];
+
+for (let i = 0; i < 800; i++) {
+  stars.push({
+    angle: Math.random() * Math.PI * 2,
+    radius: Math.random() * canvas.width / 2,
+    size: Math.random() * 2
+  });
+}
+
+function drawGalaxy() {
+  ctx.fillStyle = "rgba(0,0,0,0.2)";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  ctx.save();
+  ctx.translate(canvas.width / 2, canvas.height / 2);
+
+  stars.forEach(star => {
+    star.angle += 0.0005;
+
+    const x = Math.cos(star.angle) * star.radius;
+    const y = Math.sin(star.angle) * star.radius;
+
+    ctx.beginPath();
+    ctx.arc(x, y, star.size, 0, Math.PI * 2);
+    ctx.fillStyle = "white";
+    ctx.fill();
+  });
+
+  ctx.restore();
+  requestAnimationFrame(drawGalaxy);
+}
+
+drawGalaxy();
+
+/* HEARTS */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random() * 25) + "px";
+  heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 8000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
